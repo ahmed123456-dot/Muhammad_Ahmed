@@ -1,12 +1,11 @@
+/* ===== Your existing classes (unchanged) ===== */
 .heading1{
     color: black;
     margin-left: 10px;
     font-size: 20px;
     font-weight: bold;
     text-transform: uppercase;
- 
 }
-
 
 .heading2{
     color: darkgray !important;
@@ -14,10 +13,138 @@
     font-size: 15px;
     font-weight: bold;
     text-transform: uppercase;
- 
 }
+
 .line{
     color: white;
-    font-size:30px;
+    font-size: 30px;
     font-weight: lighter;
+}
+
+/* ===== Project cards v2 ===== */
+.project-card {
+  background: white;
+  border-radius: 24px;
+  padding: 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(99, 102, 241, 0.12);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 5px;
+  background: var(--gradient-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.project-card:hover {
+  transform: translateY(-12px);
+  border-color: var(--primary-color);
+  box-shadow: 0 25px 60px rgba(99, 102, 241, 0.22), 0 0 0 4px rgba(99, 102, 241, 0.08);
+}
+.project-card:hover::before { transform: scaleX(1); }
+
+.project-card .project-name { font-size: 1.4rem; }
+.project-card .project-name.no-video { cursor: default; }
+.project-card .project-name.no-video:hover {
+  transform: none;
+  background: none;
+  -webkit-text-fill-color: var(--dark-color);
+}
+
+.project-desc {
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.tech-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
+.tech-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 0.8rem;
+  border-radius: 50px;
+  color: var(--primary-color);
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.18);
+  transition: all 0.3s ease;
+}
+.project-card:hover .tech-pill {
+  background: rgba(99, 102, 241, 0.14);
+  border-color: rgba(99, 102, 241, 0.35);
+}
+
+.project-actions { display: flex; gap: 0.75rem; margin-top: auto; flex-wrap: wrap; }
+.btn-demo, .btn-code {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+.btn-demo {
+  background: var(--gradient-primary);
+  color: white;
+  border: 2px solid transparent;
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.35);
+}
+.btn-demo:hover {
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(99, 102, 241, 0.5);
+}
+.btn-code {
+  background: transparent;
+  color: var(--dark-color);
+  border: 2px solid #e2e8f0;
+}
+.btn-code:hover {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+.btn-demo.is-disabled, .btn-code.is-disabled {
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+  filter: grayscale(0.4);
+}
+
+/* ===== Social buttons ===== */
+.social-btn {
+  width: 52px; height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.social-btn:hover {
+  color: white;
+  background: var(--gradient-primary);
+  border-color: transparent;
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.5);
 }
